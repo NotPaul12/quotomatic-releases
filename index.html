@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotomatic — Fast, Simple Quoting & Invoicing for Contractors</title>
+<meta name="description" content="Quotomatic is a free-beta Windows app for contractors: job quotes, change orders, print-ready PDFs, invoices, customer directory, and local backups.">
+<meta name="theme-color" content="#059669">
+<meta property="og:title" content="Quotomatic — Fast, Simple Quoting & Invoicing for Contractors">
+<meta property="og:description" content="Quotes, change orders, invoices and print-ready PDFs for contractors. Free beta for Windows.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#0f172a;--slate:#475569;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--em:#059669;--em-d:#047857;--em-l:#ecfdf5;--navy:#0f172a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--em-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.nav nav a{margin-left:22px;color:var(--slate);text-decoration:none;font-size:15px;font-weight:500}
+.nav nav a:hover{color:var(--em-d)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--em);color:#fff!important;text-decoration:none;font-weight:600;border-radius:12px;padding:16px 28px;font-size:18px;box-shadow:0 8px 20px -6px rgba(5,150,105,.55);transition:.15s}
+.btn:hover{background:var(--em-d);transform:translateY(-1px)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:9px;box-shadow:none;margin-left:22px;color:#fff!important}
+.hero{padding:72px 0 56px;background:radial-gradient(1200px 400px at 80% -10%,#d1fae5 0,transparent 60%),linear-gradient(#fff,var(--bg))}
+.badge{display:inline-block;background:var(--em-l);color:var(--em-d);border:1px solid #a7f3d0;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;margin:18px 0 16px;letter-spacing:-.02em;max-width:820px}
+h1 span{color:var(--em)}
+.lead{font-size:20px;color:var(--slate);max-width:660px;margin:0 0 30px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.meta{font-size:14px;color:var(--muted)}
+.meta a{color:var(--muted)}
+.meta strong{color:var(--ink)}
+.tip{margin-top:28px;max-width:720px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--em);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--slate)}
+.tip b.t{display:block;color:var(--ink);margin-bottom:2px}
+.shot-hero{margin-top:48px}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -25px rgba(15,23,42,.35)}
+.frame img{display:block;width:100%;height:auto}
+section{padding:64px 0}
+section h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--slate);margin:0 0 36px;max-width:640px;font-size:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .ic{width:40px;height:40px;border-radius:10px;background:var(--em-l);color:var(--em-d);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--slate);font-size:15px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shots{display:grid;gap:36px;grid-template-columns:1fr 1fr}
+.shots figure{margin:0}
+.shots figcaption{margin-top:12px;font-size:15px;color:var(--slate)}
+.shots figcaption b{color:var(--ink);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;color:var(--ink)}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--em);margin-right:10px}
+.cta{background:var(--navy);color:#fff;text-align:center;border-radius:20px;padding:48px 24px}
+.cta h2{color:#fff}
+.cta p{color:#cbd5e1;margin:0 auto 26px;max-width:560px}
+footer{background:var(--navy);color:#cbd5e1;padding:40px 0;font-size:15px;margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a{color:#6ee7b7}
+@media(max-width:820px){.shots{grid-template-columns:1fr}.nav nav a:not(.btn){display:none}.hero{padding-top:44px}.btn{width:100%;justify-content:center}.btn.sm{width:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="logo">Q</span>Quotomatic</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#trades">Trades</a><a href="#support">Support</a><a class="btn sm" href="#download">Download</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="download" style="padding-bottom:56px"><div class="wrap">
+  <span class="badge">Free Beta</span>
+  <h1>Quotomatic — <span>Fast, Simple Quoting &amp; Invoicing</span> for Contractors</h1>
+  <p class="lead">Price a job, print a professional quote, track it to approval, and bill it — all on your own PC. No subscription, no account, and your data stays on your computer.</p>
+  <div class="dl-row">
+    <a id="dl-btn" class="btn" href="https://github.com/NotPaul12/quotomatic-releases/releases/latest/download/Quotomatic-Setup-0.13.0.exe">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      <span id="dl-label">Download for Windows</span>
+    </a>
+    <div class="meta" id="dl-meta">
+      <div><strong id="dl-version">v0.13.0</strong> <span id="dl-size"></span></div>
+      <div><a id="notes-link" href="https://github.com/NotPaul12/quotomatic-releases/releases/latest">Release notes</a></div>
+    </div>
+  </div>
+  <div class="tip"><b class="t">Install tip for beta testers</b>
+    Windows 10 &amp; 11 (64-bit) · Auto-updates built in · If Windows SmartScreen warns “Windows protected your PC” during beta, click <b>More info → Run anyway</b>.
+  </div>
+  <div class="shot-hero"><div class="frame"><img src="images/dashboard.png" alt="Quotomatic dashboard with quote tracking by status" width="1920" height="1200"></div></div>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+  <h2>Everything you need to quote and get paid</h2>
+  <p class="sub">Built around how small contractors actually work — fewer clicks, smart defaults, and nothing you didn’t ask for.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📝</div><h3>Job quoting &amp; change orders</h3><p>Pick the job, tick the scope, and build a clear quote. Turn any saved quote into a change order in a click.</p></div>
+    <div class="card"><div class="ic">📄</div><h3>Print-ready PDFs</h3><p>Classic, professional quote pages with an in-app preview, so you see exactly what the customer gets.</p></div>
+    <div class="card"><div class="ic">💵</div><h3>Invoices &amp; payment tracking</h3><p>Create invoices from accepted quotes and change orders, record deposits and payments, and see the balance due.</p></div>
+    <div class="card"><div class="ic">👥</div><h3>Saved customer directory</h3><p>Repeat customers auto-fill, and each one shows their full history of quotes, change orders and invoices.</p></div>
+    <div class="card"><div class="ic">％</div><h3>Sales tax &amp; private markup</h3><p>Set tax and markup once. Tax shows on the customer’s paperwork; your markup stays private.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>CSV &amp; QuickBooks export</h3><p>Export quotes, invoices and payments by date range for tax time or your bookkeeper.</p></div>
+    <div class="card"><div class="ic">📐</div><h3>Room layout &amp; takeoffs</h3><p>Sketch a room with walls, doors and windows, and get drywall, paint and trim quantities.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Local backups</h3><p>One-click backup to a single file, with optional daily or weekly automatic backups to a folder you choose.</p></div>
+    <div class="card"><div class="ic">🔄</div><h3>Built-in auto-updates</h3><p>New versions download in the background, so you always have the latest fixes and features.</p></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>See it in action</h2>
+  <p class="sub">A clean, calm interface designed to be understood on the first launch.</p>
+  <div class="shots">
+    <figure><div class="frame"><img loading="lazy" src="images/invoices.png" alt="Invoices and payments screen" width="1920" height="1168"></div><figcaption><b>Invoices &amp; payments</b>Bill from accepted quotes and change orders.</figcaption></figure>
+    <figure><div class="frame"><img loading="lazy" src="images/customers.png" alt="Customer directory screen" width="1920" height="1168"></div><figcaption><b>Customer directory</b>Search and reuse the people you quote.</figcaption></figure>
+    <figure><div class="frame"><img loading="lazy" src="images/welcome.png" alt="First-run welcome wizard" width="1920" height="1168"></div><figcaption><b>Quick first-run setup</b>Three short steps: company, trades, defaults. Skip any time.</figcaption></figure>
+    <figure><div class="frame" style="padding:28px;background:linear-gradient(135deg,#ecfdf5,#fff)"><div style="font-family:Georgia,serif;font-size:26px;font-weight:700;margin-bottom:8px">No prices pre-filled</div><p style="margin:0;color:var(--slate)">Quotomatic never ships with dollar amounts. You enter your own costs, so every quote reflects your real numbers.</p></div><figcaption><b>Your prices, your rules</b>Nothing is assumed on your behalf.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="trades" class="alt"><div class="wrap">
+  <h2>Supported trades</h2>
+  <p class="sub">Turn on the trades you work in and Quote a Job shows only those. More can be switched on any time in Settings.</p>
+  <div class="chips">
+    <span class="chip">General Remodeling</span><span class="chip">Carpentry</span><span class="chip">Plumbing</span><span class="chip">Electrical</span><span class="chip">HVAC</span><span class="chip">Exterior &amp; Roofing</span><span class="chip">Landscaping</span><span class="chip">Snow &amp; Ice Removal</span><span class="chip">Holiday Lighting</span><span class="chip">Pest Control</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta">
+    <span class="badge" style="background:#064e3b;border-color:#065f46;color:#6ee7b7">Free Beta</span>
+    <h2 style="margin-top:14px">Try Quotomatic on your next job</h2>
+    <p>Free while in beta. Install in a minute and send us what you think.</p>
+    <a id="dl-btn2" class="btn" href="https://github.com/NotPaul12/quotomatic-releases/releases/latest/download/Quotomatic-Setup-0.13.0.exe">Download for Windows</a>
+  </div>
+</div></section>
+</main>
+
+<footer id="support"><div class="wrap">
+  <div><strong style="color:#fff">Quotomatic</strong><br>Free Beta — macOS support coming soon.</div>
+  <div>Support &amp; feedback: <a href="mailto:quotomaticsupport@gmail.com">quotomaticsupport@gmail.com</a><br><a href="https://github.com/NotPaul12/quotomatic-releases/releases">All releases on GitHub</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var FALLBACK_NOTES="https://github.com/NotPaul12/quotomatic-releases/releases/latest";
+  function mb(n){return (n/1048576).toFixed(0)+" MB";}
+  fetch("https://api.github.com/repos/NotPaul12/quotomatic-releases/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(rel){
+    var exe=(rel.assets||[]).filter(function(a){return /\.exe$/i.test(a.name)&&!/blockmap/i.test(a.name);})[0];
+    if(!exe)throw new Error("no exe");
+    ["dl-btn","dl-btn2"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=exe.browser_download_url;});
+    document.getElementById("dl-version").textContent=rel.tag_name;
+    document.getElementById("dl-size").textContent="· "+mb(exe.size)+" · Windows installer";
+    document.getElementById("notes-link").href=rel.html_url||FALLBACK_NOTES;
+  })
+  .catch(function(){
+    document.getElementById("dl-size").textContent="· Windows installer";
+  });
+})();
+<\/script>
+</body>
+</html>
