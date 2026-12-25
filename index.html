@@ -85,12 +85,47 @@ footer a{color:#6ee7b7}
 .beta-msg.err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
 .beta-note{margin:18px 0 0;font-size:14px;color:var(--muted)}
 @media(max-width:640px){.beta-form{grid-template-columns:1fr}.beta-box{padding:22px}}
+/* Founding license + beta side-by-side */
+.offers{display:grid;gap:24px;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.offers .beta-box{max-width:none}
+.offer-perks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.offer-perks li{position:relative;padding-left:28px;color:var(--slate);font-size:15px}
+.offer-perks li::before{content:"\2713";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--em-l);color:var(--em-d);font-size:12px;font-weight:800;display:grid;place-items:center}
+.buy-card{position:relative;background:linear-gradient(160deg,#0f172a,#1e293b);color:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;box-shadow:0 24px 48px -28px rgba(15,23,42,.6);overflow:hidden}
+.buy-card::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 70%)}
+.buy-card>*{position:relative;z-index:1}
+.buy-card .badge{background:#064e3b;border-color:#065f46;color:#6ee7b7}
+.buy-card h3{margin:14px 0 6px;font-size:24px;letter-spacing:-.01em}
+.buy-card .price{display:flex;align-items:baseline;gap:8px;margin:10px 0 14px}
+.buy-card .price b{font-size:44px;line-height:1;letter-spacing:-.02em}
+.buy-card .price span{color:#cbd5e1;font-size:15px}
+.buy-card p{color:#cbd5e1;margin:0 0 8px;font-size:15px}
+.buy-card .offer-perks li{color:#e2e8f0}
+.buy-card .offer-perks li::before{background:#064e3b;color:#6ee7b7}
+.buy-card .btn{margin-top:22px;justify-content:center;align-self:flex-start}
+.buy-card .buy-note{margin:14px 0 0;font-size:13px;color:#94a3b8}
+.buy-card .buy-soon{margin:12px 0 0;font-size:14px;color:#fde68a}
+@media(max-width:900px){.offers{grid-template-columns:1fr}.buy-card .btn{align-self:stretch}}
+/* Post-checkout success dialog */
+.lic-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:20px}
+.lic-overlay[hidden]{display:none}
+.lic-dialog{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:32px;box-shadow:0 30px 60px -20px rgba(15,23,42,.5);position:relative}
+.lic-dialog h2{margin:12px 0 8px;font-size:26px}
+.lic-dialog p{color:var(--slate);margin:0 0 14px}
+.lic-key{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--em-l);border:1px dashed #6ee7b7;border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+.lic-key code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:700;letter-spacing:.04em;color:var(--em-d)}
+.lic-key button,.lic-close-btn{border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:9px;padding:9px 14px;background:var(--em);color:#fff}
+.lic-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.lic-x{position:absolute;top:12px;right:14px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:var(--muted)}
+.lic-spin{width:28px;height:28px;border-radius:50%;border:3px solid #d1fae5;border-top-color:var(--em);animation:licspin .8s linear infinite;margin:6px 0 14px}
+@keyframes licspin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.lic-key{flex-direction:column;align-items:flex-start}.lic-key code{font-size:20px}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="logo">Q</span>Quotomatic</a>
-  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#trades">Trades</a><a href="#beta-key">Beta key</a><a href="#support">Support</a><a class="btn sm" href="#download">Download</a></nav>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#trades">Trades</a><a href="#beta-key">Beta key</a><a href="#founding">Founding license</a><a href="#support">Support</a><a class="btn sm" href="#download">Download</a></nav>
 </div></header>
 
 <main id="top">
@@ -165,7 +200,7 @@ footer a{color:#6ee7b7}
   <div class="cta">
     <span class="badge" style="background:#064e3b;border-color:#065f46;color:#6ee7b7">Free Beta</span>
     <h2 style="margin-top:14px">Try Quotomatic on your next job</h2>
-    <p>Free while in beta. Install in a minute and send us what you think.</p>
+    <p>Free while in beta. Install in a minute and send me what you think.</p>
     <div class="cta-btns">
       <a id="dl-btn2" class="btn" href="https://github.com/NotPaul12/quotomatic-releases/releases/latest/download/Quotomatic-Setup-0.17.0.exe">Download for Windows</a>
       <div class="dl-col" style="align-items:center">
@@ -176,9 +211,13 @@ footer a{color:#6ee7b7}
   </div>
 </div></section>
 <section id="beta-key" class="alt"><div class="wrap">
-  <span class="badge">Invite-Only Beta</span>
-  <h2 style="margin-top:14px">Request a free beta key</h2>
-  <p class="sub">Quotomatic is in an invite-only beta. Enter your email to request a free beta product key. Adding your name and trade is optional and helps us tailor the beta.</p>
+  <span class="badge">Early Access</span>
+  <h2 style="margin-top:14px">Get your Quotomatic product key</h2>
+  <p class="sub">Quotomatic is my hybrid online and offline desktop quoting app for contractors. I used to do construction work myself, and I build Quotomatic with input from my best friend, a licensed builder, so I know what contractors actually want. Request a free beta key, or grab a founding license right away if you want to support it.</p>
+  <div class="offers">
+  <div>
+  <h3 style="margin:0 0 6px;font-size:20px">Request a free beta key</h3>
+  <p class="sub" style="margin-bottom:18px;font-size:16px">The first 10 contractors get Quotomatic free for life, covering their first key and 5 seats. The first 20 contractors and my other beta testers get an early-tester perk before moving to paid. Enter your email to request a free beta product key. Your name and trade are optional and help me tailor the beta.</p>
   <div class="beta-box">
     <form id="beta-form" class="beta-form" novalidate>
       <div class="full">
@@ -202,9 +241,56 @@ footer a{color:#6ee7b7}
       </div>
       <p id="beta-msg" class="beta-msg full" role="status" aria-live="polite" hidden></p>
     </form>
-    <p class="beta-note">We only use your email to send your beta key and beta updates. Questions? Email <a href="mailto:quotomaticsupport@gmail.com">quotomaticsupport@gmail.com</a>.</p>
+    <p class="beta-note">I only use your email to send your beta key and beta updates. Questions? Email <a href="mailto:quotomaticsupport@gmail.com">quotomaticsupport@gmail.com</a>.</p>
+  </div>
+  <ul class="offer-perks">
+    <li><b>First 10 contractors:</b> free for life on your first key, with 5 seats.</li>
+    <li><b>First 20 and other beta testers:</b> an early-tester perk before moving to paid.</li>
+  </ul>
+  </div>
+
+  <aside class="buy-card" id="founding" aria-labelledby="founding-title">
+    <span class="badge">Founding License</span>
+    <h3 id="founding-title">$49 One-Time Founding License</h3>
+    <div class="price"><b>$49</b><span>one-time &middot; no subscription</span></div>
+    <p>Want to support Quotomatic right away? You are welcome to buy a founding license now, even while the free beta is open. You get your <b style="color:#fff">QTM product key</b> on screen as soon as checkout finishes.</p>
+    <ul class="offer-perks">
+      <li>One-time payment, yours to keep. No subscription.</li>
+      <li>5 seats included with your key.</li>
+      <li>Works online and offline on Windows and Mac.</li>
+      <li>Directly supports me, a solo builder.</li>
+    </ul>
+    <!-- Live $49 founding license Payment Link (Quotomatic Stripe account). -->
+    <a id="buy-founding" class="btn" href="https://buy.stripe.com/3cI5kF8SN1c49Gu0py1kA00">Buy founding license &mdash; $49</a>
+    <p id="buy-soon" class="buy-soon" hidden>Checkout is opening shortly. In the meantime, you can request a free beta key.</p>
+    <p class="buy-note">Secure checkout by Stripe. After paying, you will return here and see your key.</p>
+  </aside>
   </div>
 </div></section>
+
+<div id="lic-overlay" class="lic-overlay" hidden>
+  <div class="lic-dialog" role="dialog" aria-modal="true" aria-labelledby="lic-title">
+    <button class="lic-x" id="lic-x" type="button" aria-label="Close">&times;</button>
+    <span class="badge">Founding License</span>
+    <h2 id="lic-title">Thank you for supporting Quotomatic!</h2>
+    <div id="lic-loading">
+      <div class="lic-spin" aria-hidden="true"></div>
+      <p id="lic-loading-text">Confirming your payment and getting your product key&hellip;</p>
+    </div>
+    <div id="lic-ready" hidden>
+      <p>Here is your founding license key, with 5 seats. Copy it and enter it in Quotomatic when it asks for your product key.</p>
+      <div class="lic-key"><code id="lic-key"></code><button id="lic-copy" type="button">Copy</button></div>
+      <p style="font-size:14px">Save this key somewhere safe. If you ever need help, email <a href="mailto:quotomaticsupport@gmail.com">quotomaticsupport@gmail.com</a>.</p>
+    </div>
+    <div id="lic-problem" hidden>
+      <p id="lic-problem-text"></p>
+    </div>
+    <div class="lic-actions">
+      <a class="btn" style="padding:11px 18px;font-size:15px" href="#download" id="lic-download">Download Quotomatic</a>
+      <button class="lic-close-btn" id="lic-close" type="button" style="background:#e2e8f0;color:#0f172a">Close</button>
+    </div>
+  </div>
+</div>
 
 </main>
 
@@ -260,7 +346,7 @@ footer a{color:#6ee7b7}
     var trade=document.getElementById("beta-trade").value.trim();
     var hp=document.getElementById("beta-website").value;
     msg.hidden=true;
-    if(hp){show("Request received \u2014 we'll email your free beta key soon!",true);form.reset();return;}
+    if(hp){show("Request received \u2014 I'll email your free beta key soon!",true);form.reset();return;}
     if(email.length<5||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show("Please enter a valid email address.",false);document.getElementById("beta-email").focus();return;}
     btn.disabled=true;btn.textContent="Sending\u2026";
     fetch("https://nirjldassnfuyxsabhly.supabase.co/rest/v1/beta_key_requests",{
@@ -269,7 +355,7 @@ footer a{color:#6ee7b7}
       body:JSON.stringify({email:email,name:name,trade:trade})
     }).then(function(r){
       if(!r.ok)throw new Error(r.status);
-      show("Request received \u2014 we'll email your free beta key soon!",true);
+      show("Request received \u2014 I'll email your free beta key soon!",true);
       form.reset();
     }).catch(function(){
       show("Sorry, your request couldn't be sent. Please try again, or email quotomaticsupport@gmail.com.",false);
@@ -277,6 +363,86 @@ footer a{color:#6ee7b7}
       btn.disabled=false;btn.textContent="Request a free beta key";
     });
   });
+})();
+</script>
+<script>
+(function(){
+  // Buy button: stays inert until the placeholder is replaced with the live Stripe Payment Link.
+  var buy=document.getElementById("buy-founding");
+  if(buy){
+    var href=buy.getAttribute("href")||"";
+    if(href.indexOf("https://")!==0){
+      buy.addEventListener("click",function(e){
+        e.preventDefault();
+        var soon=document.getElementById("buy-soon");
+        if(soon)soon.hidden=false;
+      });
+    }
+  }
+
+  // Post-checkout success: ?checkout=success&session_id=cs_...
+  var params=new URLSearchParams(location.search);
+  if(params.get("checkout")!=="success")return;
+  var overlay=document.getElementById("lic-overlay");
+  var loading=document.getElementById("lic-loading");
+  var loadingText=document.getElementById("lic-loading-text");
+  var ready=document.getElementById("lic-ready");
+  var problem=document.getElementById("lic-problem");
+  var problemText=document.getElementById("lic-problem-text");
+  var sessionId=(params.get("session_id")||"").trim();
+  var CLAIM_URL="https://nirjldassnfuyxsabhly.supabase.co/functions/v1/claim-license";
+  var PUBLISHABLE_KEY="sb_publishable_Dpuml0NJlzujFFvSzEe4xA_TOq2ac58";
+  var SUPPORT=" If it still does not appear, email quotomaticsupport@gmail.com and include the email you used at checkout.";
+
+  function open(){overlay.hidden=false;document.body.style.overflow="hidden";}
+  function close(){
+    overlay.hidden=true;document.body.style.overflow="";
+    if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
+  }
+  function showProblem(text){loading.hidden=true;ready.hidden=true;problem.hidden=false;problemText.textContent=text;}
+  document.getElementById("lic-x").addEventListener("click",close);
+  document.getElementById("lic-close").addEventListener("click",close);
+  document.getElementById("lic-download").addEventListener("click",close);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!overlay.hidden)close();});
+  document.getElementById("lic-copy").addEventListener("click",function(){
+    var btn=this,key=document.getElementById("lic-key").textContent;
+    function done(){btn.textContent="Copied!";setTimeout(function(){btn.textContent="Copy";},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(key).then(done,function(){});}
+    else{var t=document.createElement("textarea");t.value=key;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
+  });
+
+  open();
+  if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)){
+    showProblem("Thanks for your purchase! I couldn't find your checkout reference on this page."+SUPPORT);
+    return;
+  }
+
+  var attempts=0,maxAttempts=12;
+  function poll(){
+    attempts++;
+    fetch(CLAIM_URL+"?session_id="+encodeURIComponent(sessionId),{headers:{apikey:PUBLISHABLE_KEY,Authorization:"Bearer "+PUBLISHABLE_KEY}})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(b){return {status:r.status,body:b};});})
+    .then(function(res){
+      if(res.status===200&&res.body&&res.body.status==="ready"&&/^QTM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(res.body.key)){
+        document.getElementById("lic-key").textContent=res.body.key;
+        loading.hidden=true;problem.hidden=true;ready.hidden=false;
+        return;
+      }
+      if(res.status===202||res.status>=500||res.status===0){retry();return;}
+      showProblem("Thanks for your purchase! I couldn't match this checkout to a license."+SUPPORT);
+    })
+    .catch(function(){retry();});
+  }
+  function retry(){
+    if(attempts>=maxAttempts){
+      showProblem("Your payment went through, but your key is taking longer than usual to appear. Refresh this page in a minute."+SUPPORT);
+      return;
+    }
+    if(attempts>=4)loadingText.textContent="Still confirming with Stripe. This usually takes just a few seconds…";
+    setTimeout(poll,2500);
+  }
+  poll();
 })();
 </script>
 </body>
